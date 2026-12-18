@@ -1,0 +1,131 @@
+"""A generation owns distinct, coalesced clients for numbered credentials."""
+
+import asyncio
+
+import pytest
+
+from iite.config.custom_sources import (
+    CustomProviderDefinition,
+)
+from iite.config.iite_settings import IITESettings
+from iite.config.loader import settings_from_env
+from iite.config.source_catalog import PROVIDER_CATALOG
+from iite.engine.errors import (
+    ApplicationUnavailableError,
+)
+from iite.sources.adapters.groq import GroqProvider
+from iite.sources.admission_policy import (
+    ProviderAdmissionLimits,
+)
+from iite.sources.admission_registry import (
+    ProviderAdmissionRegistry,
+)
+from iite.sources.runtime import IITESourceRuntime
+from iite.sources.runtime.config import (
+    build_custom_provider_config,
+    build_provider_config,
+)
+from tests.gateway.support import ApiTestRuntime
+from tests.sources.support import bound_controller
+
+KEYS = ["synthetic-first", "synthetic-second", "synthetic-third"]
+
+
+@pytest.mark.parametrize("provider", ["groq", "gemini", "anthropic", "openai_api"])
+def test_builtin_provider_configuration_selects_the_numbered_key(provider: str) -> None:
+    settings = settings_from_env(
+        {
+            "GROQ_API_KEY": KEYS,
+            "GEMINI_API_KEY": KEYS,
+            "ANTHROPIC_API_KEY": KEYS,
+            "OPENAI_API_KEY": KEYS,
+        }
+    )
+    config = build_provider_config(
+        PROVIDER_CATALOG[provider], settings, api_key_number=3
+    )
+    assert config.api_key == "synthetic-third"
+
+
+def test_custom_provider_configuration_selects_the_numbered_key() -> None:
+    definition = CustomProviderDefinition(
+        provider_id="custom_" + "b" * 32,
+        display_name="Gateway",
+        base_url="https://gateway.example/v1",
+        api_keys=KEYS,
+    )
+    config = build_custom_provider_config(definition, IITESettings(), api_key_number=2)
+    assert config.api_key == "synthetic-second"
+
+
+def test_missing_selected_key_never_falls_back_to_first() -> None:
+    settings = settings_from_env({"GROQ_API_KEY": KEYS[:1]})
+    with pytest.raises(ApplicationUnavailableError, match="Key 2"):
+        build_provider_config(PROVIDER_CATALOG["groq"], settings, api_key_number=2)
+
+
+@pytest.mark.asyncio
+async def test_concurrent_resolutions_coalesce_by_provider_and_key() -> None:
+    settings = settings_from_env({"GROQ_API_KEY": KEYS})
+    runtime = IITESourceRuntime(
+        settings,
+        ProviderAdmissionRegistry(ProviderAdmissionLimits.from_settings(settings)),
+    )
+    try:
+        first, second, second_again, third = await asyncio.gather(
+            runtime.resolve_provider("groq", 1),
+            runtime.resolve_provider("groq", 2),
+            runtime.resolve_provider("groq", 2),
+            runtime.resolve_provider("groq", 3),
+        )
+        assert isinstance(first, GroqProvider)
+        assert isinstance(second, GroqProvider)
+        assert isinstance(third, GroqProvider)
+        assert second is second_again
+        assert await runtime.resolve_provider("groq") is first
+        assert first is not second and second is not third
+        assert [provider._config.api_key for provider in (first, second, third)] == KEYS
+        assert runtime.is_cached("groq") and runtime.is_cached("groq", 2)
+        assert (
+            len({bound_controller(p._admission) for p in (first, second, third)}) == 3
+        )
+    finally:
+        await runtime.cleanup()
+    assert not runtime.is_cached("groq")
+    assert not runtime.is_cached("groq", 2)
+    assert not runtime.is_cached("groq", 3)
+    assert all(provider._client.is_closed() for provider in (first, second, third))
+
+
+@pytest.mark.asyncio
+async def test_retained_generation_keeps_its_selected_key_after_a_key_edit() -> None:
+    old_settings = settings_from_env({"MODEL": "groq/one", "GROQ_API_KEY": KEYS})
+    new_settings = settings_from_env(
+        {"MODEL": "groq/one", "GROQ_API_KEY": ["synthetic-first", "replacement-second"]}
+    )
+    manager = ApiTestRuntime(old_settings)
+    old_lease = await manager.acquire()
+    new_lease = None
+    try:
+        old_client = await old_lease.resolve_provider("groq", 2)
+        assert isinstance(old_client, GroqProvider)
+
+        async def commit():
+            return None
+
+        await manager.replace(new_settings, commit=commit)
+        new_lease = await manager.acquire()
+        new_client = await new_lease.resolve_provider("groq", 2)
+        assert isinstance(new_client, GroqProvider)
+        assert old_client._config.api_key == "synthetic-second"
+        assert new_client._config.api_key == "replacement-second"
+        assert not old_client._client.is_closed()
+        assert await old_lease.resolve_provider("groq", 2) is old_client
+        await old_lease.release()
+        assert old_client._client.is_closed()
+        assert not new_client._client.is_closed()
+    finally:
+        await old_lease.release()
+        if new_lease is not None:
+            await new_lease.release()
+        await manager.close()
