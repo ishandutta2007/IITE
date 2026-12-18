@@ -1,5 +1,9 @@
 <div align="center">
 
+<p>
+  <img src="assets/banner.svg" alt="IITE — Infinite Intelligence Token Engine banner" width="100%">
+</p>
+
 <h1>
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="assets/infinite-intelligence-token-engine-wordmark-light.svg">
