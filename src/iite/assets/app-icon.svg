@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="app-icon-title">
+  <title id="app-icon-title">Infinite Intelligence Token Engine</title>
+  <defs>
+    <linearGradient id="iiteIconLoop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="iiteIconRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="iiteIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#060811"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="236" fill="url(#iiteIconBg)" stroke="url(#iiteIconRim)" stroke-width="34"/>
+  <path d="M 512 512 C 425 368, 224 368, 224 512 C 224 656, 425 656, 512 512 C 599 368, 800 368, 800 512 C 800 656, 599 656, 512 512 Z" fill="none" stroke="url(#iiteIconLoop)" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 512 C 425 368, 224 368, 224 512 C 224 656, 425 656, 512 512 C 599 368, 800 368, 800 512 C 800 656, 599 656, 512 512 Z" fill="none" stroke="#ecfeff" stroke-opacity="0.5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="318" cy="512" r="36" fill="#6ee7b7"/>
+  <circle cx="706" cy="512" r="36" fill="#38bdf8"/>
+  <path d="M 512 426 L 538 486 L 598 512 L 538 538 L 512 598 L 486 538 L 426 512 L 486 486 Z" fill="#ffffff"/>
+</svg>
