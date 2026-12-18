@@ -21,7 +21,7 @@
 [![Type Checker: Pyrefly](https://img.shields.io/badge/Type%20Checker-pyrefly-fdd835.svg?style=for-the-badge)](https://github.com/pyrefly-org/pyrefly)
 [![Formatter: Ruff](https://img.shields.io/badge/Formatter-ruff-bf4b00.svg?style=for-the-badge)](https://github.com/astral-sh/ruff)
 [![Logging: Loguru](https://img.shields.io/badge/logging-loguru-00695c.svg?style=for-the-badge)](https://github.com/Delgan/loguru)
-[Philosophy](#why-infinite-intelligence-token-engine) · [Quick Start](#quick-start) · [Background Routing](#background-resilience--routing) · [Token Sources](#supported-token-sources) · [Integrations](#integrations) · [API](#universal-local-api) · [Mobile](#mobile--voice-control) · [Lifecycle](#lifecycle--diagnostics)
+[Philosophy](#why-infinite-intelligence-token-engine) · [Quick Start](#quick-start) · [Background Routing](#background-resilience--routing) · [Token Sources](#supported-token-sources) · [Integrations](#integrations) · [API](#universal-local-api) · [Mobile](#mobile--voice-control) · [Roadmap](#planned-features) · [Lifecycle](#lifecycle--diagnostics)
 <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
 
 </div>
@@ -333,6 +333,41 @@ Standalone native-Windows Muse Code management:
 ```
 
 </details>
+
+---
+
+<a id="planned-features"></a>
+## Planned Features
+
+> [!NOTE]
+> Today, IITE eliminates client-side rewrites and handles multi-key pools, manual fallback chains, local runtime discovery, protocol translation, and token compression. The roadmap below captures the upcoming capabilities designed to fulfill the **complete zero-worry background intelligence ideology**—removing manual provider curation, reactive failovers, and quota micromanagement altogether.
+
+- **Intent-Driven Autopilot Routing (`iite/auto`)**
+  Stop choosing explicit `provider/model-id` strings or hand-curating static fallback lists. IITE will classify each incoming turn by workload (quick edit, deep architectural reasoning, vision, long-context synthesis, or background compaction) and dispatch automatically according to a high-level posture (`free-first`, `balanced`, `max-quality`, or `local-only`).
+
+- **Proactive Provider Health & Predictive Quota Orchestration**
+  Move beyond reactive retries by scoring every key and backend continuously on time-to-first-token (TTFT), tool-call reliability, and rolling rate-limit / `Retry-After` reset windows. Degraded or cooling-down sources are sidelined via adaptive circuit breakers *before* an agent turn ever experiences a `429` stall.
+
+- **Hedged Requests & Mid-Stream Checkpoint Recovery**
+  Automatically launch a hedged backup request if an upstream stalls silently past a latency threshold, and deterministically repair/replay interrupted streams mid-tool-call onto the next healthy token source without corrupting active conversation state.
+
+- **Budget Guardrails & Smart Quota Conservation**
+  Define soft/hard daily and monthly spend caps per source or globally. Routine, high-volume sub-tasks (thread titles, context compaction, test-output summarization) automatically drain free tiers, subscriptions, or local GPUs first, preserving paid frontier capacity for complex reasoning steps.
+
+- **Multi-Agent Token & Concurrency Scheduler**
+  Coordinate shared upstream quotas across parallel terminal harnesses, IDE sessions, subagent swarms, and Discord/Telegram bots—preventing heavy background jobs from throttling your foreground interactive coding session.
+
+- **Zero-Touch Credential Discovery & OS Keychain Vault**
+  Opt-in setup wizard to discover existing developer environment keys automatically and store all credentials inside OS-native secret vaults (**macOS Keychain**, **Windows Credential Manager**, Linux **Secret Service**) instead of plaintext `.env` storage.
+
+- **Semantic Response Cache & Cross-Backend Prefix Awareness**
+  Local response caching for deterministic repeated sub-queries alongside capability-aware prompt caching hints, preserving cache efficiency and low latency even as traffic shifts across upstream vendors.
+
+- **Token Economics & Reliability Telemetry**
+  A unified Admin ledger surfacing failover saves, provider uptime, effective throughput, and total estimated spend avoided across free pools, local inference, RTK, and Headroom—keeping billing insight centralized while workflows remain vendor-blind.
+
+- **Always-On Native OS Service & Trusted LAN GPU Mesh**
+  First-class headless background service management (`launchd`, `systemd`, Windows Service) plus optional encrypted peer discovery so laptops can seamlessly borrow idle local GPU (`Ollama` / `LM Studio` / `llama.cpp`) capacity from a workstation on the same network.
 
 ---
 
