@@ -14,7 +14,7 @@
 <p><strong>Stop thinking about token providers. Intelligence that simply works in the background.</strong></p>
 
 <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a><a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-2e7d32.svg?style=for-the-badge)](https://github.com/ishandutta2007/IITE/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2e7d32.svg?style=for-the-badge)](https://github.com/ishandutta2007/IITE/blob/main/LICENSE)
 [![Python 3.14](https://img.shields.io/badge/python-3.14-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Package Manager: uv](assets/package-manager-uv.svg)](https://github.com/astral-sh/uv)
 [![Testing: Pytest](https://img.shields.io/badge/Testing-Pytest-ad1457.svg?style=for-the-badge)](https://github.com/pytest-dev/pytest)
@@ -67,12 +67,7 @@ Point any coding harness, editor, desktop app, or mobile chat at IITE once—the
 | **Direct APIs** | `/v1/messages` (Anthropic), `/v1/chat/completions` (OpenAI), `/v1/responses` (OpenAI Responses), `/v1/models/{model}:generateContent` (Gemini) |
 
 <div align="center">
-  <img src="assets/pic.png" alt="Claude Code powered silently in the background by Infinite Intelligence Token Engine" width="700">
-  <p><em>Your coding agent stays unchanged; IITE handles token sourcing and protocol translation underneath.</em></p>
-</div>
-
-<div align="center">
-  <img src="assets/browser-code-session.png" alt="Native browser Code session in Infinite Intelligence Token Engine" width="700">
+  <img src="assets/browser-code-session.png" alt="Native browser Code session in Infinite Intelligence Token Engine" width="760">
   <p><em>Native browser Code sessions managed directly by the IITE background engine.</em></p>
 </div>
 
@@ -109,7 +104,7 @@ During setup, select the coding agents you use and optionally enable [RTK](https
 IITE opens its local Admin control plane automatically on first launch. To require a bearer token on the local proxy, enable **Proxy Authentication** in Admin.
 
 <div align="center">
-  <img src="assets/admin-page.png" alt="Infinite Intelligence Token Engine Admin Control Plane" width="700">
+  <img src="assets/admin-page.png" alt="Infinite Intelligence Token Engine Admin Control Plane" width="760">
 </div>
 
 ### 3. Attach Token Sources Once, Then Forget Them
@@ -141,11 +136,6 @@ iite-muse        # Muse Code
 iite-aider       # Aider
 iite-agy         # Antigravity CLI
 ```
-
-<div align="center">
-  <img src="assets/cc-model-picker.png" alt="Native model picker inside Claude Code backed by IITE" width="700">
-  <p><em>Switch models natively inside Claude Code via <code>/model</code> without touching provider configs.</em></p>
-</div>
 
 ---
 
@@ -257,7 +247,7 @@ Run IITE on the same machine and user environment as your editor or desktop app,
 - **Codex in VS Code and Codex App**
 - **Claude Desktop** *(fully quit before connecting/disconnecting; Disconnect restores normal sign-in)*
 - **DeepSeek Harness Desktop** *(open once before connecting)*
-- **Claude Code in JetBrains ACP** *(install Claude Agent in JetBrains AI Assistant, start it once, connect in IITE, and select **Claude Code (IITE)**)*
+- **Claude Code in JetBrains ACP** *(install Claude Agent in JetBrains AI Assistant, start it once, connect in IITE, and select **IITE**)*
 
 Reload or restart the client whenever Admin reports updated settings.
 
@@ -351,4 +341,4 @@ Standalone native-Windows Muse Code management:
 - [Issues & Feature Requests](https://github.com/ishandutta2007/IITE/issues)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Maintainers](MAINTAINERS.md)
-- Licensed under **GNU Affero General Public License v3 only (`AGPL-3.0-only`)** — see [LICENSE](LICENSE).
+- Licensed under the **MIT License** — see [LICENSE](LICENSE).
